@@ -31,8 +31,8 @@ export interface LockAccount {
 export const LOCK_CONFIG = {
   storageKey: 'anime_vault_unlocked_v1',
   progressKey: 'anime_vault_lock_progress_v1',
-  requiredPostUrl: '',
-  requiredStatusId: '',
+  requiredPostUrl: 'https://x.com/Forhanix/status/2132534310767071251',
+  requiredStatusId: '2132534310767071251',
   fallbackPostHubUrl: 'https://x.com/Forhanix',
   accounts: [
     {
