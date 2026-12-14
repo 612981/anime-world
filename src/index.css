@@ -1,0 +1,256 @@
+@import "tailwindcss";
+
+:root {
+  /* Soft Studio Ghibli Night Desk — Deep Pine Glass + Warm Lamp Gold + Cream Paper */
+  --canvas: #0b100e;
+  --surface: rgba(15, 21, 18, 0.88);
+  --surface-solid: #111714;
+  --surface-raised: rgba(24, 32, 28, 0.9);
+  --ink: #f2efe6;
+  --slate: #aeb6ae;
+  --muted: #768078;
+  --line: rgba(242, 239, 230, 0.11);
+  --line-strong: rgba(242, 239, 230, 0.2);
+  --accent: #e6c677;
+  --accent-hi: #f2d893;
+  --accent-soft: rgba(230, 198, 119, 0.14);
+  --nsfw: #e58080;
+  --nsfw-soft: rgba(229, 128, 128, 0.14);
+
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --sk-r: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Dedicated GPU Layer for Fixed Full-Site Background Video */
+.bg-video-layer {
+  contain: strict;
+  transform: translateZ(0);
+}
+
+/* Lightweight Frosted Glass Surface (Used ONLY on Chrome Bars & Modals, NOT per-card) */
+.glass-panel {
+  background: rgba(14, 20, 17, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 239, 230, 0.12);
+}
+
+/* Pure GPU-Composited Tactile Button System (Zero Canvas / Zero RAF Overhead) */
+.sakuga-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--sk-r);
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  cursor: pointer;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.sakuga-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.sakuga-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+}
+
+.sakuga-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sakuga-btn--primary {
+  padding: 12px 24px;
+  font-size: 14.5px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #0e1311;
+  border-color: var(--accent-hi);
+  box-shadow: 0 8px 24px rgba(230, 198, 119, 0.22);
+}
+
+.sakuga-btn--primary:hover:not(:disabled) {
+  background: var(--accent-hi);
+  box-shadow: 0 10px 28px rgba(230, 198, 119, 0.32);
+}
+
+.sakuga-btn--secondary {
+  padding: 12px 20px;
+  font-size: 14px;
+  border-radius: 14px;
+  background: rgba(14, 20, 17, 0.78);
+  color: var(--ink);
+  border-color: rgba(242, 239, 230, 0.18);
+}
+
+.sakuga-btn--secondary:hover:not(:disabled) {
+  background: rgba(24, 33, 28, 0.92);
+  border-color: rgba(230, 198, 119, 0.5);
+  color: var(--accent-hi);
+}
+
+.sakuga-btn--compact {
+  padding: 6.5px 11.5px;
+  font-size: 12px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-width: 1px;
+  border-radius: 9px;
+  border-color: rgba(242, 239, 230, 0.14);
+  background: rgba(22, 30, 26, 0.88);
+  color: var(--ink);
+}
+
+.sakuga-btn--compact:hover:not(:disabled) {
+  border-color: rgba(230, 198, 119, 0.55);
+  color: var(--accent-hi);
+  background: var(--accent-soft);
+}
+
+.sakuga-btn--compact.is-active,
+.sakuga-btn--compact.is-active:hover:not(:disabled) {
+  background: var(--accent);
+  color: #0e1311;
+  border-color: var(--accent-hi);
+}
+
+.sakuga-btn--compact.is-nsfw,
+.sakuga-btn--compact.is-nsfw:hover:not(:disabled) {
+  background: var(--nsfw);
+  color: #0e1311;
+  border-color: #f3a6a6;
+}
+
+/* Smooth GPU-Friendly Browser-Tab Interface Card (Zero Per-Card Blur Stall) */
+.anime-card {
+  background: rgba(14, 20, 17, 0.88);
+  border: 1px solid rgba(242, 239, 230, 0.11);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.26);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 430px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.anime-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(230, 198, 119, 0.42);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+}
+
+.anime-card--nsfw {
+  border-color: rgba(229, 128, 128, 0.28);
+}
+
+.anime-card--nsfw:hover {
+  border-color: rgba(229, 128, 128, 0.6);
+}
+
+.anime-card--highlighted {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(230, 198, 119, 0.32), 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+.anime-card--row {
+  border-radius: 13px;
+  contain-intrinsic-size: 0 74px;
+}
+
+.anime-card--row:hover {
+  transform: translateY(-1px);
+}
+
+/* Subtle Scrollbar */
+.dark-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 239, 230, 0.2) transparent;
+}
+
+.dark-scroll::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+.dark-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark-scroll::-webkit-scrollbar-thumb {
+  background: rgba(242, 239, 230, 0.2);
+  border-radius: 999px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anime-card:hover,
+  .sakuga-btn:hover {
+    transform: none;
+  }
+}
